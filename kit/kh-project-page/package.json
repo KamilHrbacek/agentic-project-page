@@ -1,0 +1,27 @@
+{
+  "name": "@kh/project-page",
+  "version": "0.1.2-alpha",
+  "private": true,
+  "description": "Canonical KH group project page (KH OS S-WEB-04): one data file project.json → management summary, waiting-on-whom, status, questions, ADR register, team and communication matrix, sprints with token/USD cost and Gantt, releases, test register, practices + glossary, git files. Chrome from @kh/project-shell.",
+  "type": "module",
+  "main": "src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "bin": {
+    "build-project-page": "bin/build-project-page.mjs"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test test/unit.test.mjs",
+    "check": "node scripts/build.mjs --check"
+  },
+  "kpp": {
+    "owner": "flowsmith:cowork",
+    "standard": "KH OS S-WEB-04 §4.18",
+    "released_utc": "2026-12-01",
+    "shell": "@kh/project-shell",
+    "manifest_url": "https://forms.flowsmith.online/kit/project-page/manifest.json",
+    "download_url": "https://forms.flowsmith.online/kit/project-page/latest.zip"
+  }
+}
