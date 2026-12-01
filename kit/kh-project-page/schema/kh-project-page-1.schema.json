@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forms.flowsmith.online/kit/project-page/schema/kh-project-page-1.schema.json",
+  "title": "KH canonical project page — project.json (kh-project-page/1)",
+  "description": "One data file for the project page (KH OS S-WEB-04). Every text may be a string or {\"cs\": \"…\", \"en\": \"…\"}. Dates are UTC (YYYY-MM-DD or ISO 8601). Ids are permanent and never recycled. No e-mail addresses, no secrets. The executable gate is src/validate.mjs (also checks unique ids, why_only, superseded ADR targets, progress vs milestones).",
+  "type": "object",
+  "required": ["schema", "kit_version", "updated_utc", "project"],
+  "$defs": {
+    "text": { "oneOf": [ { "type": "string", "minLength": 1 }, { "type": "object", "additionalProperties": { "type": "string" }, "minProperties": 1 } ] },
+    "date": { "type": "string", "description": "UTC date or ISO 8601 timestamp" },
+    "cost": { "type": ["object", "null"], "properties": { "tokens": { "type": ["number", "null"] }, "usd": { "type": ["number", "null"] }, "source": { "$ref": "#/$defs/text" } } }
+  },
+  "properties": {
+    "schema": { "const": "kh-project-page/1" },
+    "kit_version": { "type": "string", "description": "Version of @kh/project-page this project runs (SemVer with -alpha/-beta)" },
+    "updated_utc": { "$ref": "#/$defs/date" },
+    "languages": { "type": "array", "items": { "type": "string", "pattern": "^[a-z]{2}$" }, "description": "First = default page; others under /<lang>/" },
+    "visibility": { "enum": ["internal", "public"], "description": "internal (default) = noindex, put it behind Cloudflare Access" },
+    "project": {
+      "type": "object", "required": ["id", "name", "description", "stage"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" }, "name": { "type": "string" },
+        "description": { "$ref": "#/$defs/text" }, "goal": { "$ref": "#/$defs/text" }, "deadline_utc": { "$ref": "#/$defs/date" },
+        "stage": { "enum": ["alpha", "beta", "stable"] },
+        "links": { "type": "array", "items": { "type": "object", "required": ["label", "href"], "properties": { "label": { "$ref": "#/$defs/text" }, "href": { "type": "string" } } }, "description": "Product links in order: whole product demo, sub-apps, admin" }
+      }
+    },
+    "theme": { "type": "object", "properties": {
+      "accent": { "type": "string", "pattern": "^#[0-9a-fA-F]{3,8}$", "description": "Brand colour of the CUSTOMER's project → CSS variable --khs-accent" },
+      "accent_soft": { "type": "string", "pattern": "^#[0-9a-fA-F]{3,8}$" },
+      "logo": { "type": "object", "required": ["src", "alt"], "properties": { "src": { "type": "string" }, "alt": { "$ref": "#/$defs/text" }, "width": { "type": "number" }, "height": { "type": "number" } } },
+      "favicon": { "type": "string" }, "fonts": { "type": "boolean", "description": "false = do not load Titillium Web from Google Fonts (self-host it)" } } },
+    "identity": { "type": "object", "properties": { "endpoints": { "type": "array", "items": { "type": "string" }, "description": "e.g. /cdn-cgi/access/get-identity behind Cloudflare Access → portrait of the signed-in person" } } },
+    "build": { "type": "object", "properties": { "version": { "type": "string" }, "commit": { "type": "string" }, "data_utc": { "$ref": "#/$defs/date" } } },
+    "summary": { "type": "object", "properties": { "progress": { "type": "object", "properties": { "done": { "type": "integer" }, "total": { "type": "integer" } } }, "current_release": { "type": "string" }, "next_release": { "type": "string" } } },
+    "waiting": { "type": "array", "items": { "type": "object", "required": ["id", "who", "kind", "text", "why_only"], "properties": { "id": { "type": "string" }, "who": { "type": "string" }, "kind": { "enum": ["question", "decision", "action"] }, "text": { "$ref": "#/$defs/text" }, "why_only": { "$ref": "#/$defs/text" }, "ref": { "type": "string" } } } },
+    "goals": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+    "status": { "type": "array", "items": { "type": "object", "required": ["area", "state"], "properties": { "area": { "$ref": "#/$defs/text" }, "state": { "enum": ["green", "amber", "red", "unknown"] }, "updated_utc": { "$ref": "#/$defs/date" }, "note": { "$ref": "#/$defs/text" } } } },
+    "known_gaps": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+    "achievements": { "type": "array", "items": { "type": "object", "required": ["utc", "text"], "properties": { "utc": { "$ref": "#/$defs/date" }, "text": { "$ref": "#/$defs/text" }, "ref": { "type": "string" } } } },
+    "questions": { "type": "array", "items": { "type": "object", "required": ["id", "text", "state"], "properties": { "id": { "type": "string", "pattern": "^Q-\\d{3,}$" }, "text": { "$ref": "#/$defs/text" }, "asked_by": { "type": "string" }, "asked_utc": { "$ref": "#/$defs/date" }, "state": { "enum": ["open", "answered"] }, "answer": { "$ref": "#/$defs/text" }, "answered_utc": { "$ref": "#/$defs/date" }, "owner": { "type": "string" }, "ref": { "type": "string" } } } },
+    "decisions": { "type": "array", "description": "ADR register; shown newest first; never rewritten — a change is a new ADR", "items": { "type": "object", "required": ["id", "title", "date_utc", "state", "context", "decision"], "properties": { "id": { "type": "string", "pattern": "^ADR-\\d{4}$" }, "title": { "$ref": "#/$defs/text" }, "date_utc": { "$ref": "#/$defs/date" }, "who": { "type": "string" }, "state": { "enum": ["proposed", "accepted", "superseded"] }, "superseded_by": { "type": "string" }, "context": { "$ref": "#/$defs/text" }, "options": { "type": "array", "items": { "type": "object", "properties": { "name": { "$ref": "#/$defs/text" }, "pro": { "$ref": "#/$defs/text" }, "con": { "$ref": "#/$defs/text" } } } }, "decision": { "$ref": "#/$defs/text" }, "consequences": { "$ref": "#/$defs/text" }, "source": { "type": "string" } } } },
+    "team": { "type": "array", "description": "People and the communication matrix (no e-mails)", "items": { "type": "object", "properties": { "short": { "type": "string" }, "name": { "$ref": "#/$defs/text" }, "role": { "$ref": "#/$defs/text" }, "decides": { "$ref": "#/$defs/text" }, "channel": { "$ref": "#/$defs/text" }, "sees": { "$ref": "#/$defs/text" } } } },
+    "sprints": { "type": "array", "items": { "type": "object", "required": ["id", "title", "start_utc", "end_utc", "estimate"], "properties": { "id": { "type": "string" }, "title": { "$ref": "#/$defs/text" }, "scope": { "$ref": "#/$defs/text" }, "start_utc": { "$ref": "#/$defs/date" }, "end_utc": { "$ref": "#/$defs/date" }, "state": { "enum": ["planned", "active", "done"] }, "estimate": { "$ref": "#/$defs/cost" }, "actual": { "$ref": "#/$defs/cost", "description": "null = not measured (never an estimate shown as a fact)" } } } },
+    "milestones": { "type": "array", "items": { "type": "object", "required": ["id", "title"], "properties": { "id": { "type": "string" }, "title": { "$ref": "#/$defs/text" }, "due_utc": { "$ref": "#/$defs/date" }, "done": { "type": "boolean" } } } },
+    "releases": { "type": "array", "items": { "type": "object", "required": ["version"], "properties": { "version": { "type": "string" }, "date_utc": { "$ref": "#/$defs/date" }, "stage": { "enum": ["alpha", "beta", "stable"] }, "notes": { "$ref": "#/$defs/text" } } } },
+    "wishlist": { "type": "array", "items": { "type": "object", "required": ["text"], "properties": { "id": { "type": "string" }, "text": { "$ref": "#/$defs/text" }, "awaits_decision": { "type": "boolean" } } } },
+    "tests": { "type": "array", "items": { "type": "object", "required": ["id", "title", "origin", "automated"], "properties": { "id": { "type": "string" }, "title": { "$ref": "#/$defs/text" }, "origin": { "$ref": "#/$defs/text" }, "automated": { "type": "boolean" }, "reason_if_not": { "$ref": "#/$defs/text" }, "added_utc": { "$ref": "#/$defs/date" } } } },
+    "practices": { "type": "array", "items": { "type": "object", "required": ["name", "enforcement"], "properties": { "name": { "$ref": "#/$defs/text" }, "what": { "$ref": "#/$defs/text" }, "enforcement": { "enum": ["automatic", "checklist", "not_yet"] }, "where": { "$ref": "#/$defs/text" } } } },
+    "glossary": { "type": "array", "items": { "type": "object", "required": ["term", "def"], "properties": { "term": { "$ref": "#/$defs/text" }, "def": { "$ref": "#/$defs/text" } } } },
+    "images": { "type": "array", "description": "Shown in a gallery; click opens the in-page lightbox", "items": { "type": "object", "required": ["src", "alt"], "properties": { "src": { "type": "string" }, "thumb": { "type": "string" }, "alt": { "$ref": "#/$defs/text" }, "caption": { "$ref": "#/$defs/text" }, "width": { "type": "number" }, "height": { "type": "number" } } } },
+    "files": { "type": "object", "description": "The git parallel of the page", "properties": { "readme": { "type": "string" }, "claude_md": { "type": "string" }, "changelog": { "type": "string" }, "wishlist": { "type": "string" }, "agent_core": { "type": "string" }, "llms_txt": { "type": "string" }, "data": { "type": "string" } } }
+  }
+}

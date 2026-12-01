@@ -1,0 +1,15 @@
+{
+  "name": "agentic-project-page",
+  "version": "0.1.2-alpha",
+  "private": true,
+  "description": "A one-file project page for agentic projects — human + AI agent interface.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "page": "node kit/kh-project-page/bin/build-project-page.mjs --data project-data/project.json --out project",
+    "page:check": "node kit/kh-project-page/bin/build-project-page.mjs --data project-data/project.json --check"
+  }
+}
