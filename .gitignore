@@ -1,0 +1,4 @@
+# Built page (npm run page). Cloudflare Pages / GitHub Pages build it from project-data/.
+project/
+node_modules/
+.DS_Store

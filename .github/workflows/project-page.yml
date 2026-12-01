@@ -1,0 +1,45 @@
+# Validates project-data/project.json on every push and pull request.
+# Optional: deploys the built page to GitHub Pages. To turn it on:
+#   Settings → Pages → Source: "GitHub Actions", then
+#   Settings → Secrets and variables → Actions → Variables → New variable PAGES_DEPLOY = true
+name: project-page
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate project.json
+        run: npm run page:check
+      - name: Build page
+        run: npm run page
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && vars.PAGES_DEPLOY == 'true'
+        with:
+          path: project
+
+  deploy:
+    needs: check
+    if: github.event_name != 'pull_request' && vars.PAGES_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
