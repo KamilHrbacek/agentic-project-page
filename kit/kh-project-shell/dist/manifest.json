@@ -1,0 +1,28 @@
+{
+  "id": "@kh/project-shell",
+  "version": "0.1.0-alpha",
+  "files": {
+    "package.json": "sha256-e02e54ba927c6fcdd9c9f04c8341c90dae7d961ea73424d1a8653b174bbb3d71",
+    "src/i18n.mjs": "sha256-e76c2dc9e1352acf697ddc06cc61b43da33ed1897a7c647a088570b5de16da55",
+    "src/index.mjs": "sha256-4ecb3fbc66b114c80679a97047537bc1c3a90d38e04528d4645819c44a2d6856",
+    "src/keys.mjs": "sha256-90693c70ba74bcb7e5b2aadc915de455e6956962d850168a39c528f26a4fdb05",
+    "src/khs.css.mjs": "sha256-d2be70b09532b4de5784a49dede22e773d8850989cb917b791be50001dec93f2",
+    "src/khs.js.mjs": "sha256-d6a2e70f9aadf8b5e6e0d6acc770ada1eea550580fdb69476719e7d51d101da1",
+    "src/render.mjs": "sha256-f1d27275b12904b50cb072892d8311b4d3dcf2fef99ac0f0b7dbd25f5e2192f1",
+    "src/version.mjs": "sha256-3b7d6158954f97a1b11003eb603b1f5b4c8e22332597911f2940fbcb65a5e3c8",
+    "bin/khs-check.mjs": "sha256-9eb0c4c8fb93345905832a95b350b63decd06d797208562d602857aeeb1d570a"
+  },
+  "assets": {
+    "khs.css": "sha256-795abff2ef51992795eff1056090c3e03152e065e0d0a42219b9d529cbf0d116",
+    "khs.js": "sha256-4e525a9add2c8879ef495b560b965d431b7abbd9fcf5acc41bcc501a3b4870a2"
+  },
+  "reference": {
+    "repo": "KamilHrbacek/PhotoRobot-CU",
+    "owner": "photorobot-cu:cowork",
+    "files": {
+      "apps/portal/build.mjs": "a3796fe4fe77f4bc723c58616fc75cc3ceafe150",
+      "apps/portal/portal.css": "b7e630ed6a5d8f586fadb293e3749a0eb629332b",
+      "apps/portal/portal.js": "ea51a6d5b7ddb538efa03e7805019ebed2146691"
+    }
+  }
+}
