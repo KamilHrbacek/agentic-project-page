@@ -1,0 +1,56 @@
+// UI strings of the shared chrome, EN + CS (KH web standard: every project page in EN and CS).
+// Keys are stable; a consumer picks lang "en" | "cs". Unknown lang falls back to EN.
+export const STRINGS = {
+  en: {
+    menu: "Menu",
+    search: "Search…",
+    searchAria: "Search",
+    searchPlaceholder: "Search this project… (Enter opens, Esc closes)",
+    searchEmpty: "Nothing found on this page.",
+    searchFoot: "<kbd>↑</kbd> <kbd>↓</kbd> select · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close · <kbd>?</kbd> shortcuts",
+    zoomGroup: "Text size",
+    zoomOut: "Smaller text",
+    zoomIn: "Larger text",
+    help: "Keyboard shortcuts",
+    helpTitle: "Keyboard shortcuts",
+    ctxGlobal: "Everywhere",
+    ctxNav: "Go to",
+    ctxSearch: "In search",
+    ctxPage: "On this page",
+    me: "Signed in",
+    meUnknown: "Signed-in user not known yet",
+    version: "Version",
+    build: "build",
+    data: "data",
+    kit: "shell",
+    close: "Close",
+  },
+  cs: {
+    menu: "Menu",
+    search: "Hledat…",
+    searchAria: "Hledat",
+    searchPlaceholder: "Hledat v projektu… (Enter otevře, Esc zavře)",
+    searchEmpty: "Na stránce nic nenalezeno.",
+    searchFoot: "<kbd>↑</kbd> <kbd>↓</kbd> výběr · <kbd>Enter</kbd> otevřít · <kbd>Esc</kbd> zavřít · <kbd>?</kbd> zkratky",
+    zoomGroup: "Velikost textu",
+    zoomOut: "Zmenšit text",
+    zoomIn: "Zvětšit text",
+    help: "Klávesové zkratky",
+    helpTitle: "Klávesové zkratky",
+    ctxGlobal: "Všude",
+    ctxNav: "Přejít na",
+    ctxSearch: "V hledání",
+    ctxPage: "Na této stránce",
+    me: "Přihlášen",
+    meUnknown: "Přihlášený uživatel zatím není známý",
+    version: "Verze",
+    build: "build",
+    data: "data",
+    kit: "shell",
+    close: "Zavřít",
+  },
+};
+
+export function t(lang) {
+  return STRINGS[lang] || STRINGS.en;
+}
