@@ -1,0 +1,30 @@
+{
+  "name": "@kh/project-shell",
+  "version": "0.1.0-alpha",
+  "private": true,
+  "description": "Shared project chrome for KH group project pages (header, ⌘K search, user portrait, A−/A+, ? help, typography, one key registry, one build-metadata place). Extracted from the CONTROL UNIT portal.",
+  "type": "module",
+  "main": "src/index.mjs",
+  "exports": { ".": "./src/index.mjs" },
+  "bin": { "khs-check": "bin/khs-check.mjs" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs --check && node --test test/unit.test.mjs test/consumers.test.mjs && node test/browser.test.mjs"
+  },
+  "khs": {
+    "owner": "flowsmith:cowork",
+    "reference": {
+      "repo": "KamilHrbacek/PhotoRobot-CU",
+      "owner": "photorobot-cu:cowork",
+      "files": {
+        "apps/portal/build.mjs": "a3796fe4fe77f4bc723c58616fc75cc3ceafe150",
+        "apps/portal/portal.css": "b7e630ed6a5d8f586fadb293e3749a0eb629332b",
+        "apps/portal/portal.js": "ea51a6d5b7ddb538efa03e7805019ebed2146691"
+      }
+    },
+    "manifest_url": "https://forms.flowsmith.online/kit/project-shell/manifest.json"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.1"
+  }
+}
